@@ -12,6 +12,13 @@ interface PlaceItemProps {
   place: Place;
 }
 
+function formatPhoneNumber(phone: string): string {
+  return phone.replace(
+    /^(\+33)(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/,
+    "$1 $2 $3 $4 $5 $6",
+  );
+}
+
 const PlaceItem: React.FC<PlaceItemProps> = ({ place }) => {
   const { theme } = useTheme();
   const { t } = useLanguage();
@@ -36,6 +43,9 @@ const PlaceItem: React.FC<PlaceItemProps> = ({ place }) => {
     : "text-neutral-400 text-5xl";
   const textPrimary = isDark ? "text-[#d1d5db]" : "text-neutral-600";
   const coverPhoto = place.photos?.[0];
+  const phoneNumbers = (place.phone_number ?? []).map((phone) =>
+    typeof phone === "string" ? { type: "", number: phone } : phone,
+  );
 
   return (
     <div
@@ -78,6 +88,54 @@ const PlaceItem: React.FC<PlaceItemProps> = ({ place }) => {
                 </span>
                 <span className={textPrimary}>{place.address || place.place}</span>
               </div>
+              {phoneNumbers.map(({ number, type }) => {
+                const isWhatsApp = type.toLowerCase() === "whatsapp";
+                const formattedNumber = formatPhoneNumber(number);
+
+                return (
+                  <div
+                    key={`${type}-${number}`}
+                    className={`relative z-20 flex items-center gap-3 ${textPrimary}`}
+                  >
+                    <div className="flex flex-wrap items-center gap-3">
+                      <a
+                        href={
+                          isWhatsApp
+                            ? `https://wa.me/${number.replace(/\D/g, "")}`
+                            : `tel:${number}`
+                        }
+                        aria-label={
+                          isWhatsApp
+                            ? `Start a WhatsApp conversation with ${formattedNumber}`
+                            : `Call ${formattedNumber}`
+                        }
+                        className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 font-medium text-white transition ${
+                          isWhatsApp
+                            ? "bg-[#25D366] hover:bg-[#1DA851]"
+                            : buttonBg
+                        }`}
+                      >
+                        {isWhatsApp ? (
+                          <svg
+                            aria-hidden="true"
+                            className="h-5 w-5"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                          >
+                            <path d="M12 2a9.8 9.8 0 0 0-8.43 14.8L2 22l5.35-1.4A9.9 9.9 0 1 0 12 2Zm0 17.9a8 8 0 0 1-4.08-1.12l-.29-.17-3.17.83.85-3.09-.19-.31A8 8 0 1 1 12 19.9Zm4.39-5.99c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.42-1.34-1.66-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.15 1.51.09.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z" />
+                          </svg>
+                        ) : (
+                          <span aria-hidden="true">📞</span>
+                        )}
+                        <span>{formattedNumber}</span>
+                      </a>
+                      {isWhatsApp && (
+                        <span>{t("locations.communication")}</span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
               {place.groomers.length > 0 && (
                 <div className={`flex items-center gap-3 ${textPrimary}`}>
                   <span
