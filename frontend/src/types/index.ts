@@ -3,7 +3,7 @@ export interface Place {
   key: string;
   title: string;
   place: string;
-  phone_number: string[];
+  phone_number: (string | PlacePhoneNumber)[];
   photos: string[];
   groomers: Groomer[];
   address: string | null;
@@ -11,6 +11,11 @@ export interface Place {
   bookingLink: string | null;
   instagramCollaboration?: InstagramCollaboration | null;
   placesCalled?: string | null;
+}
+
+export interface PlacePhoneNumber {
+  type: string;
+  number: string;
 }
 
 export interface InstagramCollaboration {

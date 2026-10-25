@@ -3,7 +3,10 @@ PLACES = [
         "key": "cagnes-sur-mer",
         "title": "Cagnes-sur-Mer",
         "place": "Cagnes-sur-Mer",
-        "phone_number": ["+33493735401", "+33745115270"],
+        "phone_number": [
+            {"type": "tel.portable", "number": "+33493735401"},
+            {"type": "whatsapp", "number": "+33745115270"},
+        ],
         "photos": [
             "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/saloon/image_place_cagnes_sur_mer_1.jpg",
             "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/saloon/image_place_cagnes_sur_mer_2.jpg",
@@ -24,10 +27,35 @@ PLACES = [
         "booking_link": "https://n997126.alteg.io/company/944815/personal/select-master?o=",
     },
     {
+        "key": "cagnes-sur-mer-square-dog",
+        "title": "Square dog Cagnes-sur-Mer",
+        "place": "Cagnes-sur-Mer",
+        "phone_number": [
+            {"type": "tel.portable", "number": "+33493207194"},
+            {"type": "whatsapp", "number": "+33745115270"},
+        ],
+        "photos": [
+            "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/saloon/saloon_cagnes_sur_mer_square_dog/image_place_cagnes_sur_mer_square_dog_1.jpg",
+            "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/saloon/saloon_cagnes_sur_mer_square_dog/image_place_cagnes_sur_mer_square_dog_2.jpg",
+            "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/saloon/saloon_cagnes_sur_mer_square_dog/image_place_cagnes_sur_mer_square_dog_3.jpg",
+            "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/saloon/saloon_cagnes_sur_mer_square_dog/image_place_cagnes_sur_mer_square_dog_4.jpg",
+            "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/saloon/saloon_cagnes_sur_mer_square_dog/image_place_cagnes_sur_mer_square_dog_5.jpg",
+            "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/saloon/saloon_cagnes_sur_mer_square_dog/image_place_cagnes_sur_mer_square_dog_6.jpg",
+        ],
+        "address": "64 Bd Maréchal Juin, Cagnes-sur-Mer",
+        "address_link": "https://maps.app.goo.gl/AehUHmok3KLKiwEk8",
+        "groomer_ids": ["olga"],
+        "booking_link": "https://n1489347.alteg.io/company/1414169/personal/menu?o=",
+    },
+    {
         "key": "nice",
         "title": "Nice",
         "place": "Nice",
-        "phone_number": ["+33981983734", "+33768224654"],
+        "phone_number": [
+            {"type": "tel.portable", "number": "+33981983734"},
+            {"type": "tel.mobail", "number": "+33768224654"},
+            {"type": "whatsapp", "number": "+33745115270"},
+        ],
         "photos": [
             "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/saloon_nice/image_place_nice_1.jpg",
             "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/saloon_nice/image_place_nice_2.jpg",
@@ -215,6 +243,28 @@ LOCALIZED_CONTENT = {
                 "address": "16 Avenue. de Verdun, Cagnes-sur-Mer",
             },
         },
+        "cagnes-sur-mer-square-dog": {
+            "en": {
+                "title": "Square dog Cagnes-sur-Mer",
+                "place": "Cagnes-sur-Mer",
+                "address": "64 Bd Maréchal Juin, Cagnes-sur-Mer",
+            },
+            "fr": {
+                "title": "Square dog Cagnes-sur-Mer",
+                "place": "Cagnes-sur-Mer",
+                "address": "64 Bd Maréchal Juin, Cagnes-sur-Mer",
+            },
+            "uk": {
+                "title": "Square dog Cagnes-sur-Mer",
+                "place": "Cagnes-sur-Mer",
+                "address": "64 Bd Maréchal Juin, Cagnes-sur-Mer",
+            },
+            "ru": {
+                "title": "Square dog Cagnes-sur-Mer",
+                "place": "Cagnes-sur-Mer",
+                "address": "64 Bd Maréchal Juin, Cagnes-sur-Mer",
+            },
+        },
         "nice": {
             "en": {
                 "title": "Nice",
@@ -394,7 +444,10 @@ for service in SERVICES:
 for index, image in enumerate(GALLERY_IMAGES, start=1):
     image["translations"] = {
         "en": {"name": f"Salon photo {index}", "alt_text": f"Salon photo {index}"},
-        "fr": {"name": f"Photo du salon {index}", "alt_text": f"Photo du salon {index}"},
+        "fr": {
+            "name": f"Photo du salon {index}",
+            "alt_text": f"Photo du salon {index}",
+        },
         "uk": {"name": f"Фото салону {index}", "alt_text": f"Фото салону {index}"},
         "ru": {"name": f"Фото салона {index}", "alt_text": f"Фото салона {index}"},
     }
