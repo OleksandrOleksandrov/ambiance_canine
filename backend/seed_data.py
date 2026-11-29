@@ -529,10 +529,89 @@ certificate_translations = {
 for certificate in CERTIFICATES:
     certificate["translations"] = certificate_translations[certificate["key"]]
 
+GROOMING_INTRO = {
+    "id": "professional-grooming",
+    "translations": {
+        "ru": {
+            "title": "ПРОФЕССИОНАЛЬНЫЙ ГРУМИНГ И СТРИЖКИ",
+            "tagline": "Красота каждой породы — искусство в руках мастера.",
+            "paragraphs": [
+                "В Ambiance Canine мы создаём безупречные образы, подчёркивая природную красоту и индивидуальность каждого питомца.",
+                "Мы выполняем профессиональные стрижки для собак разных пород и размеров, подбирая стиль с учётом особенностей шерсти, анатомии, стандартов породы и пожеланий владельца.",
+                "От элегантной повседневной стрижки до эффектного выставочного образа — мы уделяем внимание каждой детали.",
+            ],
+            "specialtiesHeading": "Наши специализации",
+            "specialties": [
+                "Стрижки мальтипу, пуделей, ши-тцу, шпицев и других пород.",
+                "Породные стрижки с соблюдением стандартов.",
+                "Выставочный груминг и подготовка собак к конкурсам.",
+                "Креативные и современные образы.",
+                "Индивидуальный подбор стиля с учётом особенностей питомца.",
+            ],
+            "philosophy": "Наша философия — не просто стричь, а создавать красоту, сохраняя здоровье шерсти, комфорт и индивидуальность вашего любимца.",
+        },
+        "fr": {
+            "title": "TOILETTAGE PROFESSIONNEL ET COUPES",
+            "tagline": "La beauté de chaque race est un art entre les mains de nos toiletteurs.",
+            "paragraphs": [
+                "Chez Ambiance Canine, nous créons des looks impeccables qui mettent en valeur la beauté naturelle et la personnalité de chaque animal.",
+                "Nous réalisons des coupes professionnelles pour les chiens de toutes races et de toutes tailles, en tenant compte de la nature du pelage, de la morphologie, des standards de race et des souhaits de chaque propriétaire.",
+                "De la coupe élégante du quotidien au look d’exposition spectaculaire, chaque détail compte.",
+            ],
+            "specialtiesHeading": "Nos spécialités",
+            "specialties": [
+                "Coupes pour Maltipoos, Caniches, Shih Tzus, Spitz et bien d’autres races.",
+                "Toilettage selon les standards de chaque race.",
+                "Toilettage d’exposition et préparation aux concours.",
+                "Coupes créatives et styles modernes.",
+                "Conseils personnalisés pour choisir le style le mieux adapté à chaque animal.",
+            ],
+            "philosophy": "Notre philosophie : ne pas simplement toiletter, mais révéler la beauté de chaque animal, tout en préservant la santé de son pelage, son confort et son individualité.",
+        },
+        "en": {
+            "title": "PROFESSIONAL GROOMING & STYLING",
+            "tagline": "The beauty of every breed is an art in the hands of a skilled groomer.",
+            "paragraphs": [
+                "At Ambiance Canine, we create impeccable looks that highlight the natural beauty and unique personality of every pet.",
+                "We provide professional grooming and haircuts for dogs of all breeds and sizes, taking into account coat type, anatomy, breed standards and each owner’s preferences.",
+                "From elegant everyday grooming to stunning show-ready looks, we pay attention to every detail.",
+            ],
+            "specialtiesHeading": "Our specialities",
+            "specialties": [
+                "Haircuts for Maltipoos, Poodles, Shih Tzus, Pomeranians and many other breeds.",
+                "Breed-specific grooming in accordance with breed standards.",
+                "Show grooming and preparation for competitions.",
+                "Creative grooming and contemporary styles.",
+                "Personalised styling tailored to each pet’s individual characteristics.",
+            ],
+            "philosophy": "Our philosophy is not simply to groom, but to bring out every pet’s beauty while preserving coat health, comfort and individuality.",
+        },
+        "uk": {
+            "title": "ПРОФЕСІЙНИЙ ГРУМІНГ ТА СТРИЖКИ",
+            "tagline": "Краса кожної породи — це мистецтво в руках майстра.",
+            "paragraphs": [
+                "В Ambiance Canine ми створюємо бездоганні образи, підкреслюючи природну красу та індивідуальність кожного улюбленця.",
+                "Ми виконуємо професійні стрижки собак різних порід і розмірів, враховуючи особливості шерсті, анатомію, стандарти породи та побажання власника.",
+                "Від елегантної повсякденної стрижки до ефектного виставкового образу — ми приділяємо увагу кожній деталі.",
+            ],
+            "specialtiesHeading": "Наші спеціалізації",
+            "specialties": [
+                "Стрижки мальтіпу, пуделів, ши-тцу, шпіців та інших порід.",
+                "Породні стрижки з дотриманням стандартів.",
+                "Виставковий грумінг та підготовка собак до конкурсів.",
+                "Креативні та сучасні образи.",
+                "Індивідуальний підбір стилю з урахуванням особливостей кожного улюбленця.",
+            ],
+            "philosophy": "Наша філософія — не просто стригти, а створювати красу, зберігаючи здоров’я шерсті, комфорт та індивідуальність вашого улюбленця.",
+        },
+    },
+}
+
 SEED_DATA = {
     "places": PLACES,
     "groomers": GROOMERS,
     "services": SERVICES,
     "gallery_images": GALLERY_IMAGES,
     "certificates": CERTIFICATES,
+    "grooming_intro": GROOMING_INTRO,
 }

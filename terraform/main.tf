@@ -167,6 +167,18 @@ resource "aws_dynamodb_table" "certificates" {
   }
 }
 
+resource "aws_dynamodb_table" "grooming_intro" {
+  name         = "${local.name_prefix}-grooming-introduction"
+  billing_mode = var.dynamodb_billing_mode
+  hash_key     = "id"
+  tags         = local.common_tags
+
+  attribute {
+    name = "id"
+    type = "S"
+  }
+}
+
 # S3 bucket for conversation memory
 resource "aws_s3_bucket" "memory" {
   bucket = "${local.name_prefix}-memory-${data.aws_caller_identity.current.account_id}"
@@ -299,6 +311,7 @@ resource "aws_iam_role_policy" "lambda_dynamodb" {
           "${aws_dynamodb_table.gallery_photos.arn}/index/*",
           aws_dynamodb_table.certificates.arn,
           "${aws_dynamodb_table.certificates.arn}/index/*",
+          aws_dynamodb_table.grooming_intro.arn,
         ]
       },
     ]
@@ -328,15 +341,16 @@ resource "aws_lambda_function" "api" {
 
   environment {
     variables = {
-      CORS_ORIGINS                = var.use_custom_domain ? "https://${var.root_domain},https://www.${var.root_domain}" : "https://${aws_cloudfront_distribution.main.domain_name}"
-      S3_BUCKET                   = aws_s3_bucket.memory.id
-      USE_S3                      = "true"
-      BEDROCK_MODEL_ID            = var.bedrock_model_id
-      DYNAMODB_TABLE_PLACES       = aws_dynamodb_table.places.name
-      DYNAMODB_TABLE_GROOMERS     = aws_dynamodb_table.groomers.name
-      DYNAMODB_TABLE_SERVICES     = aws_dynamodb_table.services.name
-      DYNAMODB_TABLE_GALLERY      = aws_dynamodb_table.gallery_photos.name
-      DYNAMODB_TABLE_CERTIFICATES = aws_dynamodb_table.certificates.name
+      CORS_ORIGINS                  = var.use_custom_domain ? "https://${var.root_domain},https://www.${var.root_domain}" : "https://${aws_cloudfront_distribution.main.domain_name}"
+      S3_BUCKET                     = aws_s3_bucket.memory.id
+      USE_S3                        = "true"
+      BEDROCK_MODEL_ID              = var.bedrock_model_id
+      DYNAMODB_TABLE_PLACES         = aws_dynamodb_table.places.name
+      DYNAMODB_TABLE_GROOMERS       = aws_dynamodb_table.groomers.name
+      DYNAMODB_TABLE_SERVICES       = aws_dynamodb_table.services.name
+      DYNAMODB_TABLE_GALLERY        = aws_dynamodb_table.gallery_photos.name
+      DYNAMODB_TABLE_CERTIFICATES   = aws_dynamodb_table.certificates.name
+      DYNAMODB_TABLE_GROOMING_INTRO = aws_dynamodb_table.grooming_intro.name
     }
   }
 
@@ -347,6 +361,7 @@ resource "aws_lambda_function" "api" {
     aws_dynamodb_table.services,
     aws_dynamodb_table.gallery_photos,
     aws_dynamodb_table.certificates,
+    aws_dynamodb_table.grooming_intro,
     aws_iam_role_policy.lambda_dynamodb,
   ]
 }
@@ -373,11 +388,12 @@ resource "aws_lambda_function" "db_setup" {
 
   environment {
     variables = {
-      DYNAMODB_TABLE_PLACES       = aws_dynamodb_table.places.name
-      DYNAMODB_TABLE_GROOMERS     = aws_dynamodb_table.groomers.name
-      DYNAMODB_TABLE_SERVICES     = aws_dynamodb_table.services.name
-      DYNAMODB_TABLE_GALLERY      = aws_dynamodb_table.gallery_photos.name
-      DYNAMODB_TABLE_CERTIFICATES = aws_dynamodb_table.certificates.name
+      DYNAMODB_TABLE_PLACES         = aws_dynamodb_table.places.name
+      DYNAMODB_TABLE_GROOMERS       = aws_dynamodb_table.groomers.name
+      DYNAMODB_TABLE_SERVICES       = aws_dynamodb_table.services.name
+      DYNAMODB_TABLE_GALLERY        = aws_dynamodb_table.gallery_photos.name
+      DYNAMODB_TABLE_CERTIFICATES   = aws_dynamodb_table.certificates.name
+      DYNAMODB_TABLE_GROOMING_INTRO = aws_dynamodb_table.grooming_intro.name
     }
   }
 
@@ -387,6 +403,7 @@ resource "aws_lambda_function" "db_setup" {
     aws_dynamodb_table.services,
     aws_dynamodb_table.gallery_photos,
     aws_dynamodb_table.certificates,
+    aws_dynamodb_table.grooming_intro,
     aws_iam_role_policy.lambda_dynamodb,
   ]
 }
@@ -458,6 +475,12 @@ resource "aws_apigatewayv2_route" "get_gallery" {
 resource "aws_apigatewayv2_route" "get_certificates" {
   api_id    = aws_apigatewayv2_api.main.id
   route_key = "GET /api/certificates"
+  target    = "integrations/${aws_apigatewayv2_integration.lambda.id}"
+}
+
+resource "aws_apigatewayv2_route" "get_grooming_intro" {
+  api_id    = aws_apigatewayv2_api.main.id
+  route_key = "GET /api/grooming-intro"
   target    = "integrations/${aws_apigatewayv2_integration.lambda.id}"
 }
 

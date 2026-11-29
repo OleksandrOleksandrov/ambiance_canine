@@ -4,6 +4,7 @@ import uuid
 from datetime import datetime, timezone
 
 from boto3 import resource
+from botocore.exceptions import ClientError
 
 from seed_data import SEED_DATA
 
@@ -27,6 +28,9 @@ def _table_names():
         "services": os.environ.get("DYNAMODB_TABLE_SERVICES", "services"),
         "gallery": os.environ.get("DYNAMODB_TABLE_GALLERY", "gallery-photos"),
         "certificates": os.environ.get("DYNAMODB_TABLE_CERTIFICATES", "certificates"),
+        "grooming_intro": os.environ.get(
+            "DYNAMODB_TABLE_GROOMING_INTRO", "grooming-introduction"
+        ),
     }
 
 
@@ -225,12 +229,32 @@ def put_certificates(dynamodb, data=SEED_DATA):
             batch.put_item(Item=item)
 
 
+def put_grooming_intro(dynamodb, data=SEED_DATA):
+    item = {
+        **data["grooming_intro"],
+        "created_at": _timestamp(),
+        "updated_at": _timestamp(),
+    }
+    try:
+        _get_table(dynamodb, "grooming_intro").put_item(
+            Item=item,
+            ConditionExpression="attribute_not_exists(id)",
+        )
+    except ClientError as exc:
+        if (
+            exc.response.get("Error", {}).get("Code")
+            != "ConditionalCheckFailedException"
+        ):
+            raise
+
+
 def seed_database(dynamodb, data=SEED_DATA):
     put_groomers(dynamodb, data)
     put_places(dynamodb, data)
     put_services(dynamodb, data)
     put_gallery_images(dynamodb, data)
     put_certificates(dynamodb, data)
+    put_grooming_intro(dynamodb, data)
 
 
 def lambda_handler(event, context):

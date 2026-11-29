@@ -10,6 +10,7 @@ from db import (
     get_certificates_from_db,
     get_gallery_images_from_db,
     get_groomers_from_db,
+    get_grooming_intro_from_db,
     get_place_from_db,
     get_places_from_db,
     get_services_from_db,
@@ -139,3 +140,19 @@ async def certificates(
             status_code=503,
             detail="Certificate service is unavailable.",
         ) from exc
+
+
+@app.get("/api/grooming-intro")
+async def grooming_intro(
+    language: str = Query("fr", alias="lang", pattern="^(fr|uk|ru|en)$")
+):
+    try:
+        result = await get_grooming_intro_from_db(language)
+    except Exception as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Content service is unavailable.",
+        ) from exc
+    if result is None:
+        raise HTTPException(status_code=404, detail="Grooming content not found.")
+    return result

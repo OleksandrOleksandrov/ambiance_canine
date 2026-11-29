@@ -149,6 +149,7 @@ DYNAMODB_TABLE_GROOMERS=ambiancecanine-dev-groomers
 DYNAMODB_TABLE_SERVICES=ambiancecanine-dev-services
 DYNAMODB_TABLE_GALLERY=ambiancecanine-dev-gallery-photos
 DYNAMODB_TABLE_CERTIFICATES=ambiancecanine-dev-certificates
+DYNAMODB_TABLE_GROOMING_INTRO=ambiancecanine-dev-grooming-introduction
 CORS_ORIGINS=http://localhost:3000
 ```
 
@@ -183,7 +184,11 @@ The tables store:
 - Service categories with media and service details
 - Gallery photos and gift certificates
 
-Each table uses a sparse global secondary index (`ActiveOrderedIndex`) with `status = "active"` as the partition key and a composite `sort_key` (`{display_order:010d}#{id}`) as the range key. This enables efficient queries for all active items in display order without table scans.
+The places, groomers, services, gallery, and certificates tables use a sparse global secondary index (`ActiveOrderedIndex`) with `status = "active"` as the partition key and a composite `sort_key` (`{display_order:010d}#{id}`) as the range key. This enables efficient queries for all active items in display order without table scans. The grooming introduction is stored separately as one localized record.
+
+### Editing the Grooming Introduction
+
+The homepage grooming introduction is served from the `grooming-introduction` DynamoDB table at `GET /api/grooming-intro?lang=<fr|en|uk|ru>`. Its item has the id `professional-grooming` and a `translations` map with `fr`, `en`, `uk`, and `ru` entries. Each language entry contains `title`, `tagline`, `paragraphs`, `specialtiesHeading`, `specialties`, and `philosophy`. Edit that item in DynamoDB to update the live content; no frontend redeploy is needed. The seed process creates the item only when it is missing, so later content edits are preserved.
 
 ### Local Database
 
@@ -202,6 +207,7 @@ export DYNAMODB_TABLE_GROOMERS=ambiancecanine-dev-groomers
 export DYNAMODB_TABLE_SERVICES=ambiancecanine-dev-services
 export DYNAMODB_TABLE_GALLERY=ambiancecanine-dev-gallery-photos
 export DYNAMODB_TABLE_CERTIFICATES=ambiancecanine-dev-certificates
+export DYNAMODB_TABLE_GROOMING_INTRO=ambiancecanine-dev-grooming-introduction
 
 python3 scripts/setup_db.py
 ```
@@ -217,7 +223,7 @@ python seed_db.py
 
 ### Cloud Database
 
-Each Terraform environment creates five DynamoDB tables (places, groomers, services, gallery photos, and certificates) with on-demand billing and an `ActiveOrderedIndex` GSI. Lambda functions access DynamoDB tables via environment variables set by Terraform — no Secrets Manager or VPC is required.
+Each Terraform environment creates six DynamoDB tables (places, groomers, services, gallery photos, certificates, and the localized grooming introduction) with on-demand billing. The five collection tables have an `ActiveOrderedIndex` GSI. Lambda functions access DynamoDB tables via environment variables set by Terraform — no Secrets Manager or VPC is required.
 
 Deployment is straightforward — no database password is needed:
 

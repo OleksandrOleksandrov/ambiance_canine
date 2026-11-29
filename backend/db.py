@@ -28,6 +28,9 @@ def _table_names():
         "services": os.environ.get("DYNAMODB_TABLE_SERVICES", "services"),
         "gallery": os.environ.get("DYNAMODB_TABLE_GALLERY", "gallery-photos"),
         "certificates": os.environ.get("DYNAMODB_TABLE_CERTIFICATES", "certificates"),
+        "grooming_intro": os.environ.get(
+            "DYNAMODB_TABLE_GROOMING_INTRO", "grooming-introduction"
+        ),
     }
 
 
@@ -248,6 +251,26 @@ async def get_certificates_from_db(language="fr"):
     return [_format_certificate(c, language) for c in cert_items]
 
 
+async def get_grooming_intro_from_db(language="fr"):
+    table = _get_table("grooming_intro")
+    response = table.get_item(
+        Key={"id": "professional-grooming"},
+        ConsistentRead=True,
+    )
+    item = response.get("Item")
+    if not item:
+        return None
+    localized = item.get("translations", {}).get(language) or {}
+    return {
+        "title": localized.get("title"),
+        "tagline": localized.get("tagline"),
+        "paragraphs": localized.get("paragraphs", []),
+        "specialtiesHeading": localized.get("specialtiesHeading"),
+        "specialties": localized.get("specialties", []),
+        "philosophy": localized.get("philosophy"),
+    }
+
+
 def get_db_config_from_terraform():
     try:
         result = subprocess.run(
@@ -269,6 +292,7 @@ def get_db_config_from_terraform():
             ("dynamodb_table_services", "DYNAMODB_TABLE_SERVICES"),
             ("dynamodb_table_gallery_photos", "DYNAMODB_TABLE_GALLERY"),
             ("dynamodb_table_certificates", "DYNAMODB_TABLE_CERTIFICATES"),
+            ("dynamodb_table_grooming_intro", "DYNAMODB_TABLE_GROOMING_INTRO"),
         ):
             if output_name in outputs:
                 config[env_name] = str(outputs[output_name]["value"])

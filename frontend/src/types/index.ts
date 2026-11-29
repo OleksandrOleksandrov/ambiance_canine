@@ -86,6 +86,15 @@ export interface CertificatesData {
   certificates: Certificate[];
 }
 
+export interface GroomingIntro {
+  title: string;
+  tagline: string;
+  paragraphs: string[];
+  specialtiesHeading: string;
+  specialties: string[];
+  philosophy: string;
+}
+
 export interface BookingFormData {
   name: string;
   phone: string;

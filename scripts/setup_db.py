@@ -114,6 +114,11 @@ TABLE_DEFINITIONS = {
         ],
         "BillingMode": "PAY_PER_REQUEST",
     },
+    "grooming_intro": {
+        "AttributeDefinitions": [{"AttributeName": "id", "AttributeType": "S"}],
+        "KeySchema": [{"AttributeName": "id", "KeyType": "HASH"}],
+        "BillingMode": "PAY_PER_REQUEST",
+    },
 }
 
 

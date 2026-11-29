@@ -67,3 +67,8 @@ output "dynamodb_table_certificates" {
   description = "Name of the DynamoDB certificates table"
   value       = aws_dynamodb_table.certificates.name
 }
+
+output "dynamodb_table_grooming_intro" {
+  description = "Name of the DynamoDB grooming introduction table"
+  value       = aws_dynamodb_table.grooming_intro.name
+}
