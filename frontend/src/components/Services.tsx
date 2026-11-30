@@ -9,6 +9,7 @@ import BeforeAfterComparison from "./BeforeAfterComparison";
 import { ServiceCardSkeleton } from "./Skeleton";
 
 interface ServiceBlock {
+  key: string;
   title: string;
   subtitle: string;
   description: string;
@@ -16,6 +17,16 @@ interface ServiceBlock {
   image: string;
   afterImage?: string;
   mediaType?: "image" | "video";
+}
+
+function renderBoldText(text: string): React.ReactNode {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+    part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={index}>{part.slice(2, -2)}</strong>
+    ) : (
+      part
+    )
+  );
 }
 
 export default function Services(): React.JSX.Element {
@@ -79,6 +90,7 @@ export default function Services(): React.JSX.Element {
         );
 
         return {
+          key: category.key,
           title: category.title,
           subtitle: category.subtitle,
           description: category.description,
@@ -137,48 +149,59 @@ export default function Services(): React.JSX.Element {
                   {block.icon && <span className="mr-2">{block.icon}</span>}
                   {block.title}
                 </h3>
+                {(block.key === "ozone-spa" || block.key === "professional-grooming" || block.key === "cat-grooming") && block.subtitle && (
+                  <p
+                    className={`mt-3 text-base font-medium whitespace-pre-line ${
+                      theme === "dark" ? "text-[#d1d5db]" : "text-neutral-700"
+                    }`}
+                  >
+                    {block.subtitle}
+                  </p>
+                )}
                 <p
-                  className={`mt-2 text-sm ${
+                  className={`mt-2 text-sm whitespace-pre-line ${
                     theme === "dark" ? "text-[#9ca3af]" : "text-neutral-500"
                   }`}
                 >
-                  {block.description}
+                  {renderBoldText(block.description)}
                 </p>
-                <div
-                  className={mediaWrapperClassName}
-                  style={
-                    { "--mobile-height": mobileMediaHeight } as React.CSSProperties
-                  }
-                >
-                  {block.mediaType === "video" || block.image.endsWith(".mov") ? (
-                    <video
-                      src={block.image}
-                      className="w-full h-full object-cover md:rounded-xl"
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                    />
-                  ) : block.afterImage ? (
-                    <BeforeAfterComparison
-                      beforeImage={block.image}
-                      afterImage={block.afterImage}
-                      beforeLabel={t("services.before")}
-                      afterLabel={t("services.after")}
-                      className="w-full h-full !rounded-none md:!rounded-xl"
-                      autoPlay
-                      autoPlayInterval={6000}
-                      fadeDuration={1500}
-                    />
-                  ) : (
-                    <img
-                      src={block.image}
-                      alt={block.title}
-                      className="w-full h-full object-cover md:rounded-xl"
-                      loading="lazy"
-                    />
-                  )}
-                </div>
+                {block.image && (
+                  <div
+                    className={mediaWrapperClassName}
+                    style={
+                      { "--mobile-height": mobileMediaHeight } as React.CSSProperties
+                    }
+                  >
+                    {block.mediaType === "video" || block.image.endsWith(".mov") ? (
+                      <video
+                        src={block.image}
+                        className="w-full h-full object-cover md:rounded-xl"
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                      />
+                    ) : block.afterImage ? (
+                      <BeforeAfterComparison
+                        beforeImage={block.image}
+                        afterImage={block.afterImage}
+                        beforeLabel={t("services.before")}
+                        afterLabel={t("services.after")}
+                        className="w-full h-full !rounded-none md:!rounded-xl"
+                        autoPlay
+                        autoPlayInterval={6000}
+                        fadeDuration={1500}
+                      />
+                    ) : (
+                      <img
+                        src={block.image}
+                        alt={block.title}
+                        className="w-full h-full object-cover md:rounded-xl"
+                        loading="lazy"
+                      />
+                    )}
+                  </div>
+                )}
               </div>
             ))}
           </div>

@@ -45,7 +45,7 @@ PLACES = [
         "address": "64 Bd Maréchal Juin, Cagnes-sur-Mer",
         "address_link": "https://maps.app.goo.gl/AehUHmok3KLKiwEk8",
         "groomer_ids": ["olga"],
-        "booking_link": "https://n1489347.alteg.io/company/1414169/personal/menu?o=",
+        "booking_link": "https://n1489347.alteg.io/company/1414169/personal/select-master?o=",
     },
     {
         "key": "nice",
@@ -97,43 +97,53 @@ GROOMERS = [
 
 SERVICES = [
     {
+        "key": "professional-grooming",
+        "title": "TOILETTAGE PROFESSIONNEL ET COUPES",
+        "subtitle": "La beauté de chaque race est un art entre les mains de nos toiletteurs.",
+        "description": "Chez Ambiance Canine, nous créons des looks impeccables qui mettent en valeur la beauté naturelle et la personnalité de chaque animal.\n\nNous réalisons des coupes professionnelles pour les chiens de toutes races et de toutes tailles, en tenant compte de la nature du pelage, de la morphologie, des standards de race et des souhaits de chaque propriétaire.\n\nDe la coupe élégante du quotidien au look d’exposition spectaculaire, chaque détail compte.\n\nNos spécialités :\n\n • Coupes pour Maltipoos, Caniches, Shih Tzus, Spitz et bien d’autres races.\n • Toilettage selon les standards de chaque race.\n • Toilettage d’exposition et préparation aux concours.\n • Coupes créatives et styles modernes.\n • Conseils personnalisés pour choisir le style le mieux adapté à chaque animal.\n\nNotre philosophie : ne pas simplement toiletter, mais révéler la beauté de chaque animal, tout en préservant la santé de son pelage, son confort et son individualité.",
+        "icon": "✂️",
+        "image_folder": "grooming",
+        "media_type": "image",
+        "media": [
+            {
+                "url": "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/dog_grooming/video_dog_grooming_1.mov",
+                "media_type": "video",
+                "role": "primary",
+                "alt_text": "Thérapie spa à l’ozone pour chien",
+            },
+        ],
+    },
+    {
         "key": "creative-design",
         "title": "Toilettage créatif",
         "subtitle": "Hygiène, santé et créativité",
         "description": "Découvrez nos services personnalisés, adaptés aux besoins de votre chien.",
         "icon": "✂️",
         "image_folder": "design",
-        "media_type": "image",
+        "media_type": "video",
         "media": [
             {
-                "url": "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/design/photo_design_1.jpg",
-                "media_type": "image",
+                "url": "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/design/video_design_1.mov",
+                "media_type": "video",
                 "role": "primary",
                 "alt_text": "Toilettage créatif pour chien",
             },
+        ],
+    },
+    {
+        "key": "cat-grooming",
+        "title": "TOILETTAGE PROFESSIONNEL POUR CHATS",
+        "subtitle": "Un pelage sublime et brillant, avec une attention portée à chaque détail.",
+        "description": "Chez Ambiance Canine, nous proposons des soins professionnels pour les chats afin de préserver la beauté, la propreté et la santé de leur pelage.\n\nUn brossage minutieux, un bain professionnel et un séchage tout en douceur permettent d’éliminer les poils morts et de redonner au pelage légèreté, douceur et éclat naturel.\n\nNos prestations :\n• Brossage approfondi et élimination du sous-poil.\n• Bain professionnel avec des produits adaptés.\n• Séchage délicat et soins du pelage.\n• Démêlage et retrait soigneux des nœuds.\n• Coupe du pelage selon les souhaits du propriétaire.\n\nEn cas de nœuds importants ou si des membres de la famille sont allergiques aux poils de chat, nous pouvons proposer une tonte douce et adaptée, uniquement selon les souhaits et avec l’accord du propriétaire.\n\n**Notre objectif : un pelage magnifique et soigné, un chat à l’aise et des propriétaires satisfaits !**",
+        "icon": "🐈",
+        "image_folder": "cat_grooming",
+        "media_type": "video",
+        "media": [
             {
-                "url": "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/design/photo_design_2.jpg",
-                "media_type": "image",
+                "url": "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/cat_grooming/video_cat_grooming_1.mov",
+                "media_type": "video",
                 "role": "primary",
-                "alt_text": "Toilettage festif pour chien",
-            },
-            {
-                "url": "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/design/photo_design_3.jpg",
-                "media_type": "image",
-                "role": "primary",
-                "alt_text": "Style de toilettage créatif",
-            },
-            {
-                "url": "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/design/photo_design_4.jpg",
-                "media_type": "image",
-                "role": "primary",
-                "alt_text": "Design créatif de toilettage canin",
-            },
-            {
-                "url": "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/design/photo_design_5.jpg",
-                "media_type": "image",
-                "role": "primary",
-                "alt_text": "Coiffure et toilettage créatif pour chien",
+                "alt_text": "Thérapie spa à l’ozone pour chien",
             },
         ],
     },
@@ -162,15 +172,15 @@ SERVICES = [
     },
     {
         "key": "ozone-spa",
-        "title": "Spa et thérapie à l’ozone",
-        "subtitle": "Nettoyage en profondeur et bain apaisant",
-        "description": "Une séance apaisante de thérapie à l’ozone pour nettoyer et réconforter les peaux sensibles.",
+        "title": "SPA À L’OZONE",
+        "subtitle": "Un véritable moment de bien-être et de soin pour la peau et le pelage de votre compagnon.",
+        "description": "Le bain SPA à l’ozone est un soin particulier qui transforme un simple bain en un véritable rituel de beauté et de bien-être.\n\nL’eau ozonée aide à nettoyer délicatement la peau et le pelage, contribue à réduire les mauvaises odeurs et procure une agréable sensation de fraîcheur et de propreté.\n\nAssocié à des cosmétiques professionnels, ce soin SPA aide à améliorer l’aspect du pelage, en le rendant plus doux, soyeux et brillant.\n\nLes bienfaits du SPA à l’ozone :\n• Nettoyage en profondeur de la peau et du pelage.\n• Aide à éliminer les mauvaises odeurs.\n• Élimination des impuretés et de l’excès de sébum.\n• Soin de la peau et amélioration de l’aspect du pelage.\n• Pelage plus doux, soyeux et naturellement brillant.\n• Un agréable moment de détente et de bien-être pour votre compagnon.\n\nAmbiance Canine SPA — bien plus qu’un bain. Un soin d’exception où beauté et plaisir se rencontrent !",
         "icon": "🛁",
         "image_folder": "spa",
         "media_type": "video",
         "media": [
             {
-                "url": "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/spa/video_spa_1.mov",
+                "url": "https://ambiance-s3-bucket.s3.us-east-1.amazonaws.com/spa/video_spa_2.mov",
                 "media_type": "video",
                 "role": "primary",
                 "alt_text": "Thérapie spa à l’ozone pour chien",
@@ -309,6 +319,50 @@ LOCALIZED_CONTENT = {
         },
     },
     "services": {
+        "professional-grooming": {
+            "en": {
+                "title": "PROFESSIONAL GROOMING & STYLING",
+                "subtitle": "The beauty of every breed is an art in the hands of a skilled groomer.",
+                "description": "At Ambiance Canine, we create impeccable looks that highlight the natural beauty and unique personality of every pet.\n\nWe provide professional grooming and haircuts for dogs of all breeds and sizes, taking into account coat type, anatomy, breed standards and each owner’s preferences.\n\nFrom elegant everyday grooming to stunning show-ready looks, we pay attention to every detail.\n\nOur specialities:\n\n • Haircuts for Maltipoos, Poodles, Shih Tzus, Pomeranians and many other breeds.\n • Breed-specific grooming in accordance with breed standards.\n • Show grooming and preparation for competitions.\n • Creative grooming and contemporary styles.\n • Personalised styling tailored to each pet’s individual characteristics.\n\nOur philosophy is not simply to groom, but to bring out every pet’s beauty while preserving coat health, comfort and individuality.",
+            },
+            "fr": {
+                "title": "TOILETTAGE PROFESSIONNEL ET COUPES",
+                "subtitle": "La beauté de chaque race est un art entre les mains de nos toiletteurs.",
+                "description": "Chez Ambiance Canine, nous créons des looks impeccables qui mettent en valeur la beauté naturelle et la personnalité de chaque animal.\n\nNous réalisons des coupes professionnelles pour les chiens de toutes races et de toutes tailles, en tenant compte de la nature du pelage, de la morphologie, des standards de race et des souhaits de chaque propriétaire.\n\nDe la coupe élégante du quotidien au look d’exposition spectaculaire, chaque détail compte.\n\nNos spécialités :\n\n • Coupes pour Maltipoos, Caniches, Shih Tzus, Spitz et bien d’autres races.\n • Toilettage selon les standards de chaque race.\n • Toilettage d’exposition et préparation aux concours.\n • Coupes créatives et styles modernes.\n • Conseils personnalisés pour choisir le style le mieux adapté à chaque animal.\n\nNotre philosophie : ne pas simplement toiletter, mais révéler la beauté de chaque animal, tout en préservant la santé de son pelage, son confort et son individualité.",
+            },
+            "uk": {
+                "title": "ПРОФЕСІЙНИЙ ГРУМІНГ ТА СТРИЖКИ",
+                "subtitle": "Краса кожної породи — це мистецтво в руках майстра.",
+                "description": "В Ambiance Canine ми створюємо бездоганні образи, підкреслюючи природну красу та індивідуальність кожного улюбленця.\n\nМи виконуємо професійні стрижки собак різних порід і розмірів, враховуючи особливості шерсті, анатомію, стандарти породи та побажання власника.\n\nВід елегантної повсякденної стрижки до ефектного виставкового образу — ми приділяємо увагу кожній деталі.\n\nНаші спеціалізації:\n\n • Стрижки мальтіпу, пуделів, ши-тцу, шпіців та інших порід.\n • Породні стрижки з дотриманням стандартів.\n • Виставковий грумінг та підготовка собак до конкурсів.\n • Креативні та сучасні образи.\n • Індивідуальний підбір стилю з урахуванням особливостей кожного улюбленця.\n\nНаша філософія — не просто стригти, а створювати красу, зберігаючи здоров’я шерсті, комфорт та індивідуальність вашого улюбленця.",
+            },
+            "ru": {
+                "title": "ПРОФЕССИОНАЛЬНЫЙ ГРУМИНГ И СТРИЖКИ",
+                "subtitle": "Красота каждой породы — искусство в руках мастера.",
+                "description": "В Ambiance Canine мы создаём безупречные образы, подчёркивая природную красоту и индивидуальность каждого питомца.\n\nМы выполняем профессиональные стрижки для собак разных пород и размеров, подбирая стиль с учётом особенностей шерсти, анатомии, стандартов породы и пожеланий владельца.\n\nОт элегантной повседневной стрижки до эффектного выставочного образа — мы уделяем внимание каждой детали.\n\nНаши специализации:\n\n • Стрижки мальтипу, пуделей, ши-тцу, шпицев и других пород.\n • Породные стрижки с соблюдением стандартов.\n • Выставочный груминг и подготовка собак к конкурсам.\n • Креативные и современные образы.\n • Индивидуальный подбор стиля с учётом особенностей питомца.\n\nНаша философия — не просто стричь, а создавать красоту, сохраняя здоровье шерсти, комфорт и индивидуальность вашего любимца.",
+            },
+        },
+        "cat-grooming": {
+            "en": {
+                "title": "PROFESSIONAL CAT GROOMING",
+                "subtitle": "A beautiful, shiny coat and care in every detail.",
+                "description": "At Ambiance Canine, we provide professional grooming services for cats, helping maintain the beauty, cleanliness and health of their coats.\n\nThorough brushing, professional bathing and gentle drying help remove dead hair and restore the coat’s natural softness, lightness and beautiful shine.\n\n**Our services include:**\n• Thorough brushing and undercoat removal.\n• Professional bathing with specially selected products.\n• Gentle drying and coat care.\n• Careful mat and tangle removal.\n• Hair clipping according to the owner’s preferences.\n\nIf your cat has severe matting or someone in the family suffers from cat allergies, we can offer a gentle and appropriate coat clipping or shave — always according to the owner’s wishes and with their approval.\n\n**Our goal is a beautiful, well-groomed coat, a comfortable and happy cat, and satisfied owners!**",
+            },
+            "fr": {
+                "title": "TOILETTAGE PROFESSIONNEL POUR CHATS",
+                "subtitle": "Un pelage sublime et brillant, avec une attention portée à chaque détail.",
+                "description": "Chez Ambiance Canine, nous proposons des soins professionnels pour les chats afin de préserver la beauté, la propreté et la santé de leur pelage.\n\nUn brossage minutieux, un bain professionnel et un séchage tout en douceur permettent d’éliminer les poils morts et de redonner au pelage légèreté, douceur et éclat naturel.\n\n**Nos prestations :**\n• Brossage approfondi et élimination du sous-poil.\n• Bain professionnel avec des produits adaptés.\n• Séchage délicat et soins du pelage.\n• Démêlage et retrait soigneux des nœuds.\n• Coupe du pelage selon les souhaits du propriétaire.\n\nEn cas de nœuds importants ou si des membres de la famille sont allergiques aux poils de chat, nous pouvons proposer une tonte douce et adaptée, uniquement selon les souhaits et avec l’accord du propriétaire.\n\n**Notre objectif : un pelage magnifique et soigné, un chat à l’aise et des propriétaires satisfaits !**",
+            },
+            "uk": {
+                "title": "ПРОФЕСІЙНИЙ ГРУМІНГ КОТІВ",
+                "subtitle": "Розкішна, блискуча шерсть та турбота в кожній деталі.",
+                "description": "В Ambiance Canine ми пропонуємо професійний догляд за котами, допомагаючи зберегти красу, чистоту та здоров’я їхньої шерсті.\n\nРетельне вичісування, професійне купання та дбайливе сушіння допомагають видалити відмерлу шерсть, повернути їй легкість, м’якість і природний блиск.\n\n**Наші послуги:**\n• Ретельне вичісування та видалення підшерстя.\n• Професійне купання зі спеціальними засобами.\n• Дбайливе сушіння та догляд за шерстю.\n• Акуратне видалення ковтунів.\n• Стрижка шерсті за бажанням власника.\n\nЯкщо у котика є сильні ковтуни або в родині є люди з алергією на шерсть, ми можемо запропонувати акуратну стрижку або збривання шерсті — виключно за бажанням та погодженням із власником.\n\n**Наша мета — красива, доглянута шерсть, комфорт улюбленця та задоволені господарі!**",
+            },
+            "ru": {
+                "title": "ПРОФЕССИОНАЛЬНЫЙ ГРУМИНГ КОШЕК",
+                "subtitle": "Роскошная, блестящая шерсть и забота в каждой детали.",
+                "description": "В Ambiance Canine мы предлагаем профессиональный уход за кошками, помогая сохранить красоту, чистоту и здоровье их шерсти.\n\nТщательное вычёсывание, профессиональное купание и бережная сушка позволяют удалить отмершую шерсть, вернуть шерсти лёгкость, мягкость и естественный блеск.\n\n**Наши услуги:**\n• Глубокое вычёсывание и удаление подшёрстка.\n• Профессиональное купание с использованием специальных средств.\n• Бережная сушка и уход за шерстью.\n• Аккуратное удаление колтунов.\n• Стрижка шерсти по желанию владельца.\n\nЕсли у кошки есть сильные колтуны или в семье есть люди с аллергией на шерсть, мы можем предложить аккуратную стрижку или сбривание шерсти — исключительно по желанию и согласованию с владельцем.\n\n**Наша цель — красивая, ухоженная шерсть, комфорт питомца и довольные хозяева!**",
+            },
+        },
         "creative-design": {
             "en": {
                 "title": "Creative grooming",
@@ -355,24 +409,24 @@ LOCALIZED_CONTENT = {
         },
         "ozone-spa": {
             "en": {
-                "title": "Ozone spa therapy",
-                "subtitle": "Deep cleansing and a soothing bath",
-                "description": "A soothing ozone therapy session to cleanse and comfort sensitive skin.",
+                "title": "OZONE SPA TREATMENT",
+                "subtitle": "A special moment of care and well-being for your pet’s skin and coat.",
+                "description": "An ozone SPA bath is a unique treatment that transforms an ordinary bath into a luxurious beauty and grooming ritual.\n\nOzonated water helps gently cleanse the skin and coat, helps reduce unpleasant odours and leaves your pet feeling fresh and clean.\n\nCombined with professional grooming products, this SPA treatment helps improve the appearance of the coat, leaving it softer, silkier and beautifully shiny.\n\n**Benefits of Ozone SPA:**\n• Deep cleansing of the skin and coat.\n• Helps reduce unpleasant odours.\n• Removes dirt and excess oil.\n• Supports skin care and improves coat appearance.\n• Leaves the coat soft, silky and naturally shiny.\n• A pleasant and relaxing experience for your pet.\n\n**Ambiance Canine SPA — more than just a bath. A special grooming experience where beauty meets well-being!**",
             },
             "fr": {
-                "title": "Spa et thérapie à l’ozone",
-                "subtitle": "Nettoyage en profondeur et bain apaisant",
-                "description": "Une séance apaisante de thérapie à l’ozone pour nettoyer et réconforter les peaux sensibles.",
+                "title": "SPA À L’OZONE",
+                "subtitle": "Un véritable moment de bien-être et de soin pour la peau et le pelage de votre compagnon.",
+                "description": "Le bain SPA à l’ozone est un soin particulier qui transforme un simple bain en un véritable rituel de beauté et de bien-être.\n\nL’eau ozonée aide à nettoyer délicatement la peau et le pelage, contribue à réduire les mauvaises odeurs et procure une agréable sensation de fraîcheur et de propreté.\n\nAssocié à des cosmétiques professionnels, ce soin SPA aide à améliorer l’aspect du pelage, en le rendant plus doux, soyeux et brillant.\n\n**Les bienfaits du SPA à l’ozone :**\n• Nettoyage en profondeur de la peau et du pelage.\n• Aide à éliminer les mauvaises odeurs.\n• Élimination des impuretés et de l’excès de sébum.\n• Soin de la peau et amélioration de l’aspect du pelage.\n• Pelage plus doux, soyeux et naturellement brillant.\n• Un agréable moment de détente et de bien-être pour votre compagnon.\n\n**Ambiance Canine SPA — bien plus qu’un bain. Un soin d’exception où beauté et plaisir se rencontrent!**",
             },
             "uk": {
-                "title": "Спа та озонова терапія",
-                "subtitle": "Глибоке очищення та оздоровча ванна",
-                "description": "Заспокійливий сеанс озонової терапії очищує та заспокоює чутливу шкіру.",
+                "title": "SPA-ДОГЛЯД З ОЗОНОМ",
+                "subtitle": "Справжнє задоволення та турбота про шкіру й шерсть вашого улюбленця.",
+                "description": "SPA-ванна з озоном — це особлива процедура, яка перетворює звичайне купання на справжній ритуал краси та догляду.\n\nОзонована вода допомагає делікатно очищати шкіру та шерсть, сприяє зменшенню неприємних запахів і дарує відчуття свіжості та чистоти.\n\nУ поєднанні з професійною косметикою SPA-процедура допомагає покращити зовнішній вигляд шерсті, робить її м’якшою, шовковистою та блискучою.\n\n**Переваги SPA-догляду з озоном:**\n• Глибоке очищення шкіри та шерсті.\n• Допомагає усувати неприємні запахи.\n• Видалення забруднень і надлишків шкірного сала.\n• Догляд за шкірою та покращення зовнішнього вигляду шерсті.\n• М’яккість, шовковистість і природний блиск.\n• Приємна процедура розслаблення та турботи про улюбленця.\n\n**Ambiance Canine SPA — більше, ніж купання. Це особливий догляд, у якому краса поєднується із задоволенням!**",
             },
             "ru": {
-                "title": "Спа и озоновая терапия",
-                "subtitle": "Глубокое очищение и оздоровительная ванна",
-                "description": "Успокаивающий сеанс озонотерапии очищает и успокаивает чувствительную кожу.",
+                "title": "SPA-УХОД С ОЗОНОМ",
+                "subtitle": "Настоящее удовольствие и забота о здоровье кожи и шерсти вашего питомца.",
+                "description": "SPA-ванна с озоном — это особенная процедура, которая превращает обычное купание в настоящий ритуал красоты и ухода.\n\nОзонированная вода помогает мягко очищать кожу и шерсть, способствует уменьшению неприятных запахов и дарит ощущение свежести и чистоты.\n\nВ сочетании с профессиональной косметикой SPA-процедура помогает улучшить внешний вид шерсти, сделать её более мягкой, шелковистой и блестящей.\n\n**Преимущества SPA-ухода с озоном:**\n• Глубокое очищение кожи и шерсти.\n• Помощь в устранении неприятных запахов.\n• Удаление загрязнений и излишков кожного сала.\n• Уход за кожей и улучшение внешнего вида шерсти.\n• Мягкость, шелковистость и естественный блеск.\n• Приятная процедура расслабления и заботы о питомце.\n\n**Ambiance Canine SPA — больше, чем купание. Это особенный уход, в котором красота встречается с удовольствием!**",
             },
         },
     },
