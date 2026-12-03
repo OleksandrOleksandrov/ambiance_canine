@@ -21,6 +21,8 @@ export default function GoogleAnalyticsPageView() {
       page_path: pagePath,
       page_location: window.location.href,
       page_title: document.title,
+      environment:
+        process.env.NEXT_PUBLIC_ANALYTICS_ENVIRONMENT ?? 'unknown',
     });
   }, [pathname, query]);
 

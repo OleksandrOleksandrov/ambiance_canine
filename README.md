@@ -329,7 +329,7 @@ The API uses `CORS_ORIGINS` to configure browser access. Content endpoints are c
 3. Applies the environment-specific Terraform configuration.
 4. Invokes the database setup Lambda.
 5. Verifies the deployed API and deletes older SnapStart-enabled published versions of both Lambda functions when the current version is SnapStart-enabled; otherwise, version pruning is skipped.
-6. Builds the Next.js static export with `NEXT_PUBLIC_API_URL` set to the deployed API Gateway URL. GA4 is enabled only for `prod`; `dev` and `staging` deployments do not send analytics to the production stream.
+6. Builds the Next.js static export with `NEXT_PUBLIC_API_URL` set to the deployed API Gateway URL. GA4 is enabled for `dev` and `prod` using the same GA4 property; `staging` does not send analytics. Page-view events include an `environment` parameter (`dev` or `prod`) for filtering.
 7. Syncs the export to the environment S3 bucket.
 
 Supported environments are `dev`, `staging`, and `prod`:
@@ -358,7 +358,7 @@ npm run lint
 npx tsc --noEmit
 ```
 
-The production build requires the API to be reachable at `NEXT_PUBLIC_API_URL` because location routes are generated from API data. Analytics is disabled unless `NEXT_PUBLIC_ANALYTICS_ENABLED=true`; `scripts/deploy.sh` sets this only for the `prod` environment:
+The production build requires the API to be reachable at `NEXT_PUBLIC_API_URL` because location routes are generated from API data. Analytics is disabled unless `NEXT_PUBLIC_ANALYTICS_ENABLED=true`; `scripts/deploy.sh` sets this for `dev` and `prod` and supplies the environment marker. To report on it in GA4, register an event-scoped custom dimension named `Environment` with event parameter `environment`:
 
 ```bash
 npm run build

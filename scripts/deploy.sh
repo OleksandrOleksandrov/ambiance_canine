@@ -166,11 +166,12 @@ cd ../frontend
 printf 'Building and deploying frontend...\n'
 npm ci
 ANALYTICS_ENABLED=false
-if [ "$ENVIRONMENT" = "prod" ]; then
+if [ "$ENVIRONMENT" = "dev" ] || [ "$ENVIRONMENT" = "prod" ]; then
   ANALYTICS_ENABLED=true
 fi
 NEXT_PUBLIC_API_URL="$API_URL" \
   NEXT_PUBLIC_ANALYTICS_ENABLED="$ANALYTICS_ENABLED" \
+  NEXT_PUBLIC_ANALYTICS_ENVIRONMENT="$ENVIRONMENT" \
   npm run build
 aws s3 sync ./out "s3://$FRONTEND_BUCKET/" --delete
 cd ..
